@@ -1,0 +1,92 @@
+[tool.poetry]
+name = "agents_server"
+version = "0.1.0"
+description = "Agentic AI Service - LangGraph-powered agents for restaurant intelligence"
+authors = ["AI Pleez"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+pleez-database-connector = {version = "^3.2.0", source = "pleez"}
+pleez-cloud-logger = {version = "2.0.0", source = "pleez"}
+fastapi = "^0.115.0"
+uvicorn = {version = "^0.32.0", extras = ["standard"]}
+python-dotenv = "^1.0.1"
+pydantic = "^2.11.0"
+pydantic-settings = "^2.7.0"
+httpx = "^0.28.0"
+langchain = "^0.3.0"
+langchain-openai = "^0.3.0"
+langchain-google-genai = "^2.1.0"
+langgraph = "^0.4.0"
+langgraph-checkpoint = "^2.0.0"
+PyJWT = "^2.9.0"
+tenacity = "^9.0.0"
+redis = "^5.2.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.9.9"
+mypy = "^1.15.0"
+pre-commit = "^4.0.1"
+pytest = "^8.3.4"
+pytest-cov = "^6.0.0"
+pytest-asyncio = "^0.25.0"
+pytest-dotenv = "^0.5.2"
+httpx = "^0.28.0"
+
+[[tool.poetry.source]]
+name = "pleez"
+url = "https://europe-python.pkg.dev/ai-prod-pleez/pypi/simple/"
+priority = "explicit"
+
+[tool.poetry.requires-plugins]
+poetry-dynamic-versioning = { version = ">=1.0.0,<2.0.0", extras = ["plugin"] }
+
+[build-system]
+requires = ["poetry-core>=1.0.0", "poetry-dynamic-versioning"]
+build-backend = "poetry_dynamic_versioning.backend"
+
+[tool.poetry-dynamic-versioning]
+enable = false
+vcs = "git"
+style = "pep440"
+pattern = '(?P<base>\d+\.\d+\.\d+)'
+
+[tool.ruff]
+lint.select = ["A", "B", "C", "D", "E", "F", "I", "N", "W"]
+lint.ignore = ["D105", "D107", "D203", "D205", "D212", "D401"]
+lint.fixable = ["A", "B", "C", "E", "F", "I"]
+lint.unfixable = []
+exclude = [
+    ".bzr", ".direnv", ".eggs", ".git", ".hg", ".mypy_cache", ".nox",
+    ".pants.d", ".pytype", ".ruff_cache", ".svn", ".tox", ".venv",
+    "__pypackages__", "_build", "buck-out", "build", "dist", "node_modules", "venv",
+]
+line-length = 88
+lint.dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+target-version = "py313"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+case-sensitive = true
+force-wrap-aliases = true
+combine-as-imports = true
+lines-between-types = 1
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[tool.coverage.report]
+exclude_also = [
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
